@@ -1,0 +1,66 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+#game{
+    width: 100%;
+    height: 600px;
+    background: url("../img/Cenario.jpeg");
+    background-size: 65% auto;  /* ajuste se quiser mais perto ou mais longe */
+    background-repeat: repeat-x;
+    background-position-y: bottom;
+    animation: moverCenario 5s linear infinite;
+    position: relative;
+    overflow: hidden;
+}
+
+/* animação do cenário */
+@keyframes moverCenario {
+    from { background-position-x: 0; }
+    to   { background-position-x: -1000px; }
+}
+
+/* personagem */
+#player{
+    width: 160px;
+    position: absolute;
+    bottom: 220px;
+    left: 40px;
+}
+
+.jump{
+    animation: pular 0.5s ease-out;
+}
+
+@keyframes pular {
+    0%   { bottom: 220px; }
+    40%  { bottom: 420px; }
+    60%  { bottom: 420px; }
+    100% { bottom: 220px; }
+}
+
+
+#creeper{
+    width: 100px;
+    position: absolute;
+    bottom: 220px;
+    right: -120px;
+    animation: correr 2.3s infinite linear;
+}
+
+/* animação do creeper */
+@keyframes correr {
+    0% { right: -150px; }
+    100% { right: 120%; }
+}
+
+/* explosão */
+#boom{
+    width: 220px;
+    position: absolute;
+    bottom: 200px;
+    display: none;
+    z-index: 10;
+}
